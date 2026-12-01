@@ -9,12 +9,11 @@ import com.seattlesolvers.solverslib.gamepad.GamepadKeys;
 import org.firstinspires.ftc.teamcode.subsystem.PushBallSubsystem;
 
 /**
- * Diagnostic OpMode to test PushBallSubsystem (Planetary Gear Motor & Launcher Motor).
+ * Diagnostic OpMode to test PushBallSubsystem (Planetary Gear Motor).
  * 
  * Controls (Gamepad 1):
  * - Hold Y: Push Ball Forward
  * - Hold A: Push Ball Reverse
- * - Toggle X: Spin up Flywheel Launcher
  * - Press B: Emergency Stop all motors
  */
 @TeleOp(name = "PushBall Test OpMode", group = "Diagnostics")
@@ -25,7 +24,7 @@ public class PushBallTestOpMode extends CommandOpMode {
 
     @Override
     public void initialize() {
-        pushBallSubsystem = new PushBallSubsystem(hardwareMap, "launcher", telemetry);
+        pushBallSubsystem = new PushBallSubsystem(hardwareMap, telemetry);
         gamepadEx = new GamepadEx(gamepad1);
 
         // Hold Y to push ball forward, release to stop
@@ -46,15 +45,6 @@ public class PushBallTestOpMode extends CommandOpMode {
                 )
         );
 
-        // Toggle X to start/stop the flywheel launcher
-        gamepadEx.getGamepadButton(GamepadKeys.Button.X).toggleWhenPressed(
-                new StartEndCommand(
-                        pushBallSubsystem::launch,
-                        pushBallSubsystem::stop,
-                        pushBallSubsystem
-                )
-        );
-
         // Press B to stop all subsystem motors
         gamepadEx.getGamepadButton(GamepadKeys.Button.B).whenPressed(
                 pushBallSubsystem::stop
@@ -63,7 +53,7 @@ public class PushBallTestOpMode extends CommandOpMode {
         register(pushBallSubsystem);
 
         telemetry.addData("PushBall Test", "Initialized");
-        telemetry.addData("Controls", "Hold Y = Forward | Hold A = Reverse | Toggle X = Launcher | B = Stop");
+        telemetry.addData("Controls", "Hold Y = Forward | Hold A = Reverse | B = Stop");
         telemetry.update();
     }
 

@@ -9,15 +9,15 @@ import com.seattlesolvers.solverslib.gamepad.GamepadKeys;
 import org.firstinspires.ftc.teamcode.subsystem.FlywheelSubsystem;
 
 /**
- * Diagnostic OpMode to test FlywheelSubsystem (Flywheel Motor, Gate Servo, & Indicator LEDs).
+ * Diagnostic OpMode to test FlywheelSubsystem (Flywheel Motor, Gate Continuous Servo, & Indicator LEDs).
  * 
  * Controls (Gamepad 1):
  * - Toggle A: Start / Stop Flywheel Launcher
- * - Press Y: Rotate Gate 180° Anti-Clockwise
- * - Press X: Rotate Gate back to 0°
- * - Hold B: Open Gate while held, Close when released
- * - Press D-Pad Up: Increment Gate Position (+0.1)
- * - Press D-Pad Down: Decrement Gate Position (-0.1)
+ * - Press Y: Run Gate Forward (Open)
+ * - Press X: Run Gate Reverse (Close)
+ * - Hold B: Open Gate while held, Stop when released
+ * - Press D-Pad Up: Increment Gate Power (+0.1)
+ * - Press D-Pad Down: Decrement Gate Power (-0.1)
  */
 @TeleOp(name = "Flywheel Test OpMode", group = "Diagnostics")
 public class FlywheelTestOpMode extends CommandOpMode {
@@ -39,41 +39,41 @@ public class FlywheelTestOpMode extends CommandOpMode {
                 )
         );
 
-        // Press Y to rotate Gate 180 degrees Anti-Clockwise
+        // Press Y to open gate
         gamepadEx.getGamepadButton(GamepadKeys.Button.Y).whenPressed(
-                flywheelSubsystem::rotate180Anticlockwise
+                flywheelSubsystem::closeGate
         );
 
-        // Press X to rotate Gate back to 0 degrees
+        // Press X to close gate
         gamepadEx.getGamepadButton(GamepadKeys.Button.X).whenPressed(
-                flywheelSubsystem::rotate0Degrees
+                flywheelSubsystem::openGate
         );
 
-        // Hold B to open gate, close when released
+        // Hold B to open gate, stop when released
         gamepadEx.getGamepadButton(GamepadKeys.Button.B).whenHeld(
                 new StartEndCommand(
                         flywheelSubsystem::openGate,
-                        flywheelSubsystem::closeGate,
+                        flywheelSubsystem::stopGate,
                         flywheelSubsystem
                 )
         );
 
-        // D-Pad Up to step gate position up by 0.1
+        // D-Pad Up to step gate power up by 0.1
         gamepadEx.getGamepadButton(GamepadKeys.Button.DPAD_UP).whenPressed(() -> {
-            double newPos = Math.min(1.0, flywheelSubsystem.getGatePosition() + 0.1);
-            flywheelSubsystem.setGatePosition(newPos);
+            double newPower = Math.min(1.0, flywheelSubsystem.getGatePower() + 0.1);
+            flywheelSubsystem.setGatePower(newPower);
         });
 
-        // D-Pad Down to step gate position down by 0.1
+        // D-Pad Down to step gate power down by 0.1
         gamepadEx.getGamepadButton(GamepadKeys.Button.DPAD_DOWN).whenPressed(() -> {
-            double newPos = Math.max(0.0, flywheelSubsystem.getGatePosition() - 0.1);
-            flywheelSubsystem.setGatePosition(newPos);
+            double newPower = Math.max(-1.0, flywheelSubsystem.getGatePower() - 0.1);
+            flywheelSubsystem.setGatePower(newPower);
         });
 
         register(flywheelSubsystem);
 
         telemetry.addData("Flywheel Test", "Initialized");
-        telemetry.addData("Controls", "Toggle A = Launch | Y = 180° | X = 0° | Hold B = Open/Close Gate");
+        telemetry.addData("Controls", "Toggle A = Launch | Y = Open | X = Close | Hold B = Open/Stop Gate");
         telemetry.update();
     }
 
