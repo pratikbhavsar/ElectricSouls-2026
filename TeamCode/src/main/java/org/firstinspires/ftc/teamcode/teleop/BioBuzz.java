@@ -30,7 +30,7 @@ public class  BioBuzz extends CommandOpMode {
         // 1. Initialize your DriveSubsystem
         mecanumDriveSubsystem = new MecanumDriveSubsystem(hardwareMap, telemetry);
         intakeSubsystem = new IntakeSubsystem(hardwareMap, telemetry);
-        pushBallSubsystem = new PushBallSubsystem(hardwareMap,"launcher", telemetry);
+        pushBallSubsystem = new PushBallSubsystem(hardwareMap, telemetry);
         flywheelSubsystem = new FlywheelSubsystem(hardwareMap, "launcher", telemetry);
         gamePad1 = new GamepadEx(gamepad1);
         gamePad2 = new GamepadEx(gamepad2);

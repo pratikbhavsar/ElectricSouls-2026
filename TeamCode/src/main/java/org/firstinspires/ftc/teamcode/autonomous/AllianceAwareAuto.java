@@ -11,6 +11,7 @@ import com.qualcomm.robotcore.hardware.IMU;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
+import org.firstinspires.ftc.teamcode.subsystem.FlywheelSubsystem;
 import org.firstinspires.ftc.teamcode.subsystem.IntakeSubsystem;
 import org.firstinspires.ftc.teamcode.subsystem.PushBallSubsystem;
 
@@ -44,9 +45,9 @@ public abstract class AllianceAwareAuto extends LinearOpMode {
         br = getDcMotorSafely(hardwareMap, "backRight", "back_right_drive", "right_back_drive", "rightBack");
 
         fl.setDirection(DcMotorSimple.Direction.FORWARD);
-        bl.setDirection(DcMotorSimple.Direction.FORWARD); // Updated to FORWARD as requested
-        fr.setDirection(DcMotorSimple.Direction.FORWARD);
-        br.setDirection(DcMotorSimple.Direction.FORWARD);
+        bl.setDirection(DcMotorSimple.Direction.FORWARD);
+        fr.setDirection(DcMotorSimple.Direction.REVERSE);
+        br.setDirection(DcMotorSimple.Direction.REVERSE);
 
         for (DcMotorEx m : new DcMotorEx[]{fl, fr, bl, br}) {
             m.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
@@ -122,38 +123,35 @@ public abstract class AllianceAwareAuto extends LinearOpMode {
         stopMotors();
     }
 
-    /** Start intake and launch pollen balls using PushBallSubsystem & IntakeSubsystem before movement */
+    /** Start intake and launch pollen balls using FlywheelSubsystem, PushBallSubsystem & IntakeSubsystem before movement */
     protected void launchPollens() {
-        PushBallSubsystem launcherSubsystem = new PushBallSubsystem(hardwareMap, "launcher", telemetry);
+        FlywheelSubsystem flywheelSubsystem = new FlywheelSubsystem(hardwareMap, "launcher", telemetry);
+        PushBallSubsystem pushBallSubsystem = new PushBallSubsystem(hardwareMap, telemetry);
         IntakeSubsystem intakeSubsystem = new IntakeSubsystem(hardwareMap, telemetry);
 
         telemetry.addData("Status", "Starting intake & spinning up launcher...");
         telemetry.update();
 
         intakeSubsystem.in();       // Start intake motor and servos
-        launcherSubsystem.launch(); // Spin up launcher flywheel
+        flywheelSubsystem.launch(); // Spin up launcher flywheel
         sleep(1500);                 // Spin-up time
 
         int shots = 4;
         for (int i = 0; i < shots; i++) {
             ElapsedTime waitTimer = new ElapsedTime();
             waitTimer.reset();
-//            while (opModeIsActive() && launcherSubsystem.getVelocity() < 700.0 && waitTimer.seconds() < 2.0) {
-//                telemetry.addData("Velocity", "%.1f (Waiting for >= 700)", launcherSubsystem.getVelocity());
-//                telemetry.update();
-//                sleep(20);
-//            }
 
-            telemetry.addData("Status", "Firing pollen ball %d of %d (Vel: %.1f)", i + 1, shots, launcherSubsystem.getVelocity());
+            telemetry.addData("Status", "Firing pollen ball %d of %d", i + 1, shots);
             telemetry.update();
 
-            launcherSubsystem.pushBall();
+            pushBallSubsystem.pushBall();
             sleep(500);  // Push servo run time
-            launcherSubsystem.stopServo();
+            pushBallSubsystem.stopServo();
             sleep(700);  // Flywheel recovery time between shots
         }
 
-        launcherSubsystem.stop();
+        flywheelSubsystem.stop();
+        pushBallSubsystem.stop();
         intakeSubsystem.stop(); // Stop intake when done launching
         telemetry.addData("Status", "Launch sequence complete.");
         telemetry.update();
@@ -161,8 +159,8 @@ public abstract class AllianceAwareAuto extends LinearOpMode {
 
     protected void setMecanumPowers(double f, double s, double hold) {
         double pFl = f + s + hold;
-        double pFr = -(f - s - hold);
-        double pBl = f - s + hold; // Updated for FWD backLeft
+        double pFr = f - s - hold;
+        double pBl = f - s + hold;
         double pBr = f + s - hold;
 
         double maxM = Math.max(1.0, Math.max(Math.max(Math.abs(pFl), Math.abs(pFr)),

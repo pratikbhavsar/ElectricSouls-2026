@@ -12,8 +12,8 @@ import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 
 /**
- * Mecanum drive subsystem for TeleOp, updated to match the exact motor configuration
- * and kinematics of AllianceAwareAuto (all 4 motors FORWARD).
+ * Mecanum drive subsystem for TeleOp, updated to match motor configuration
+ * from pedro.Constants (frontLeft/backLeft FORWARD, frontRight/backRight REVERSE).
  */
 public class MecanumDriveSubsystem extends SubsystemBase {
     private final DcMotorEx frontLeft;
@@ -32,13 +32,14 @@ public class MecanumDriveSubsystem extends SubsystemBase {
         backLeft = getDcMotorSafely(hardwareMap, "backLeft", "back_left_drive", "left_back_drive", "leftBack");
         backRight = getDcMotorSafely(hardwareMap, "backRight", "back_right_drive", "right_back_drive", "rightBack");
 
-        // All 4 motors set to FORWARD matching AllianceAwareAuto
+        // Motor directions configured to match pedro.Constants.drivetrainConfig
         frontLeft.setDirection(DcMotorSimple.Direction.FORWARD);
         backLeft.setDirection(DcMotorSimple.Direction.FORWARD);
-        frontRight.setDirection(DcMotorSimple.Direction.FORWARD);
-        backRight.setDirection(DcMotorSimple.Direction.FORWARD);
+        frontRight.setDirection(DcMotorSimple.Direction.REVERSE);
+        backRight.setDirection(DcMotorSimple.Direction.REVERSE);
 
         for (DcMotorEx m : new DcMotorEx[]{frontLeft, frontRight, backLeft, backRight}) {
+            m.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
             m.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
             m.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         }
@@ -76,10 +77,10 @@ public class MecanumDriveSubsystem extends SubsystemBase {
         double f = forward;
         double s = right;
 
-        // Kinematics matching AllianceAwareAuto (all 4 motors FORWARD)
+        // Kinematics for Mecanum drive with right side reversed
         double pFl = f + s + rot;
-        double pFr = -(f - s - rot);
-        double pBl = f - s + rot; // Updated for FWD backLeft
+        double pFr = f - s - rot;
+        double pBl = f - s + rot;
         double pBr = f + s - rot;
 
         double maxM = Math.max(1.0, Math.max(Math.max(Math.abs(pFl), Math.abs(pFr)),
@@ -87,9 +88,27 @@ public class MecanumDriveSubsystem extends SubsystemBase {
 
         double maxSpeed = 0.8;
 
-        frontLeft.setPower(maxSpeed * (pFl / maxM));
-        frontRight.setPower(maxSpeed * (pFr / maxM));
-        backLeft.setPower(maxSpeed * (pBl / maxM));
-        backRight.setPower(maxSpeed * (pBr / maxM));
+        double powerFl = maxSpeed * (pFl / maxM);
+        double powerFr = maxSpeed * (pFr / maxM);
+        double powerBl = maxSpeed * (pBl / maxM);
+        double powerBr = maxSpeed * (pBr / maxM);
+
+        frontLeft.setPower(powerFl);
+        frontRight.setPower(powerFr);
+        backLeft.setPower(powerBl);
+        backRight.setPower(powerBr);
+
+        telemetry.addData("FL Power | Vel", "%.2f | %.1f", frontLeft.getPower(), frontLeft.getVelocity());
+        telemetry.addData("FR Power | Vel", "%.2f | %.1f", frontRight.getPower(), frontRight.getVelocity());
+        telemetry.addData("BL Power | Vel", "%.2f | %.1f", backLeft.getPower(), backLeft.getVelocity());
+        telemetry.addData("BR Power | Vel", "%.2f | %.1f", backRight.getPower(), backRight.getVelocity());
+    }
+
+    public void resetYaw() {
+        imu.resetYaw();
+    }
+
+    public double getHeadingDegrees() {
+        return imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.DEGREES);
     }
 }
