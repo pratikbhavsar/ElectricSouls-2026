@@ -27,54 +27,54 @@ public class FlywheelTestOpMode extends CommandOpMode {
 
     @Override
     public void initialize() {
-        flywheelSubsystem = new FlywheelSubsystem(hardwareMap, "launcher", telemetry);
-        gamepadEx = new GamepadEx(gamepad1);
-
-        // Toggle A to start / stop Flywheel Launcher
-        gamepadEx.getGamepadButton(GamepadKeys.Button.A).toggleWhenPressed(
-                new StartEndCommand(
-                        flywheelSubsystem::launch,
-                        flywheelSubsystem::stop,
-                        flywheelSubsystem
-                )
-        );
-
-        // Press Y to open gate
-        gamepadEx.getGamepadButton(GamepadKeys.Button.Y).whenPressed(
-                flywheelSubsystem::closeGate
-        );
-
-        // Press X to close gate
-        gamepadEx.getGamepadButton(GamepadKeys.Button.X).whenPressed(
-                flywheelSubsystem::openGate
-        );
-
-        // Hold B to open gate, stop when released
-        gamepadEx.getGamepadButton(GamepadKeys.Button.B).whenHeld(
-                new StartEndCommand(
-                        flywheelSubsystem::openGate,
-                        flywheelSubsystem::stopGate,
-                        flywheelSubsystem
-                )
-        );
-
-        // D-Pad Up to step gate power up by 0.1
-        gamepadEx.getGamepadButton(GamepadKeys.Button.DPAD_UP).whenPressed(() -> {
-            double newPower = Math.min(1.0, flywheelSubsystem.getGatePower() + 0.1);
-            flywheelSubsystem.setGatePower(newPower);
-        });
-
-        // D-Pad Down to step gate power down by 0.1
-        gamepadEx.getGamepadButton(GamepadKeys.Button.DPAD_DOWN).whenPressed(() -> {
-            double newPower = Math.max(-1.0, flywheelSubsystem.getGatePower() - 0.1);
-            flywheelSubsystem.setGatePower(newPower);
-        });
-
-        register(flywheelSubsystem);
-
-        telemetry.addData("Flywheel Test", "Initialized");
-        telemetry.addData("Controls", "Toggle A = Launch | Y = Open | X = Close | Hold B = Open/Stop Gate");
-        telemetry.update();
+//        flywheelSubsystem = new FlywheelSubsystem(hardwareMap, "launcher", telemetry);
+//        gamepadEx = new GamepadEx(gamepad1);
+//
+//        // Toggle A to start / stop Flywheel Launcher
+//        gamepadEx.getGamepadButton(GamepadKeys.Button.A).toggleWhenPressed(
+//                new StartEndCommand(
+//                        flywheelSubsystem::launch,
+//                        flywheelSubsystem::stop,
+//                        flywheelSubsystem
+//                )
+//        );
+//
+//        // Press Y to open gate
+//        gamepadEx.getGamepadButton(GamepadKeys.Button.Y).whenPressed(
+//                flywheelSubsystem::closeGate
+//        );
+//
+//        // Press X to close gate
+//        gamepadEx.getGamepadButton(GamepadKeys.Button.X).whenPressed(
+//                flywheelSubsystem::openGate
+//        );
+//
+//        // Hold B to open gate, stop when released
+//        gamepadEx.getGamepadButton(GamepadKeys.Button.B).whenHeld(
+//                new StartEndCommand(
+//                        flywheelSubsystem::openGate,
+//                        flywheelSubsystem::stopGate,
+//                        flywheelSubsystem
+//                )
+//        );
+//
+//        // D-Pad Up to step gate power up by 0.1
+//        gamepadEx.getGamepadButton(GamepadKeys.Button.DPAD_UP).whenPressed(() -> {
+//            double newPower = Math.min(1.0, flywheelSubsystem.getGatePower() + 0.1);
+//            flywheelSubsystem.setGatePower(newPower);
+//        });
+//
+//        // D-Pad Down to step gate power down by 0.1
+//        gamepadEx.getGamepadButton(GamepadKeys.Button.DPAD_DOWN).whenPressed(() -> {
+//            double newPower = Math.max(-1.0, flywheelSubsystem.getGatePower() - 0.1);
+//            flywheelSubsystem.setGatePower(newPower);
+//        });
+//
+//        register(flywheelSubsystem);
+//
+//        telemetry.addData("Flywheel Test", "Initialized");
+//        telemetry.addData("Controls", "Toggle A = Launch | Y = Open | X = Close | Hold B = Open/Stop Gate");
+//        telemetry.update();
     }
 
     @Override
