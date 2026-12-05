@@ -7,7 +7,6 @@ import com.seattlesolvers.solverslib.command.StartEndCommand;
 import com.seattlesolvers.solverslib.gamepad.GamepadEx;
 import com.seattlesolvers.solverslib.gamepad.GamepadKeys;
 
-import org.firstinspires.ftc.teamcode.subsystem.DriveSubsystem;
 import org.firstinspires.ftc.teamcode.subsystem.FlywheelSubsystem;
 import org.firstinspires.ftc.teamcode.subsystem.IntakeSubsystem;
 import org.firstinspires.ftc.teamcode.subsystem.MecanumDriveSubsystem;
@@ -54,11 +53,11 @@ public class  BioBuzz extends CommandOpMode {
         gamePad2.getGamepadButton(GamepadKeys.Button.A).toggleWhenPressed(
                 new StartEndCommand(flywheelSubsystem::launch,flywheelSubsystem::stop, flywheelSubsystem)
                 );
-        gamePad2.getGamepadButton(GamepadKeys.Button.Y).toggleWhenPressed(
+        gamePad2.getGamepadButton(GamepadKeys.Button.X).toggleWhenPressed(
                 new StartEndCommand(pushBallSubsystem::pushBall, pushBallSubsystem::stopServo, pushBallSubsystem)
         );
 
-        gamePad2.getGamepadButton(GamepadKeys.Button.X).toggleWhenPressed(
+        gamePad2.getGamepadButton(GamepadKeys.Button.Y).toggleWhenPressed(
                 new StartEndCommand(pushBallSubsystem::reverse, pushBallSubsystem::stopServo, pushBallSubsystem)
         );
 
