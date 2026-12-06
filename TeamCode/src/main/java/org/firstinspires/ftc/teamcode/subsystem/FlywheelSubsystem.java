@@ -24,7 +24,7 @@ public class FlywheelSubsystem extends SubsystemBase {
         this.redLed = (LED) hardwareMap.get(LED.class, "redLed");
         motor = hardwareMap.get(DcMotorEx.class, motorName);
         // motor.setDirection(DcMotorSimple.Direction.REVERSE); // uncomment if it spins backwards
-        motor.setZeroPowerBehavior(DcMotorEx.ZeroPowerBehavior.FLOAT);
+        motor.setZeroPowerBehavior(DcMotorEx.ZeroPowerBehavior.BRAKE);
         motor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         motor.setVelocityPIDFCoefficients(300, 0, 0, 0); // only change 1st value
         telemetry.addData("MAX VELOCITY:", MAX_VELOCITY);
@@ -52,7 +52,7 @@ public class FlywheelSubsystem extends SubsystemBase {
     }
 
     public void setgreenLed() {
-        if(motor.getVelocity()>=1200) {
+        if(motor.getVelocity()>=MAX_VELOCITY*0.9) {
             greenLed.on();
         } else {
             greenLed.off();

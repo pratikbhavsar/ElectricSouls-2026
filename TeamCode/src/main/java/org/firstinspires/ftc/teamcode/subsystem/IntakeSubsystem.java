@@ -45,6 +45,17 @@ public class IntakeSubsystem extends SubsystemBase {
 //        intakeservoleft.setPower(1);
 //        intakeservoright.setPower(1);
     }
+
+    public void slowIn() {
+        intakemotor.setVelocity(300);
+    }
+
+
+    public void out ()
+    {
+        intakemotor.setVelocity(-500);
+    }
+
     public void stop (){
         intakemotor.setVelocity(0);
 //        intakeservoleft.setPower(0);

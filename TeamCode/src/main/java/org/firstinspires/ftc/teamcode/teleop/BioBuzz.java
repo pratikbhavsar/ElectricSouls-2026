@@ -51,6 +51,15 @@ public class  BioBuzz extends CommandOpMode {
         gamePad2.getGamepadButton(GamepadKeys.Button.B).toggleWhenPressed(
                 new StartEndCommand(intakeSubsystem::in,intakeSubsystem::stop,intakeSubsystem)
         );
+
+        gamePad2.getGamepadButton(GamepadKeys.Button.RIGHT_BUMPER).toggleWhenPressed(
+                new StartEndCommand(intakeSubsystem::slowIn,intakeSubsystem::stop,intakeSubsystem)
+        );
+
+        gamePad2.getGamepadButton(GamepadKeys.Button.BACK).toggleWhenPressed(
+                new StartEndCommand(intakeSubsystem::out,intakeSubsystem::stop,intakeSubsystem)
+        );
+
         gamePad2.getGamepadButton(GamepadKeys.Button.A).toggleWhenPressed(
                 new StartEndCommand(flywheelSubsystem::launch,flywheelSubsystem::stop, flywheelSubsystem)
                 );

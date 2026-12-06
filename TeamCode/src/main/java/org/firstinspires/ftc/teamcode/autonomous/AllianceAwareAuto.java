@@ -136,7 +136,7 @@ public abstract class AllianceAwareAuto extends LinearOpMode {
         flywheelSubsystem.launch(); // Spin up launcher flywheel
         sleep(1500);                 // Spin-up time
 
-        int shots = 4;
+        int shots = 5;
         for (int i = 0; i < shots; i++) {
             ElapsedTime waitTimer = new ElapsedTime();
             waitTimer.reset();
@@ -203,7 +203,7 @@ public abstract class AllianceAwareAuto extends LinearOpMode {
 
     // ==================== 4 CONCRETE OPMODES (RED / BLUE x NEAR / FAR) ====================
 
-    @Autonomous(name = "Auto - RED Near Parking", group = "Autonomous")
+    @Autonomous(name = "RED Near Parking", group = "Autonomous")
     public static class RedNear extends AllianceAwareAuto {
         public RedNear() { super(true); }
 
@@ -218,16 +218,41 @@ public abstract class AllianceAwareAuto extends LinearOpMode {
                 sleep(250);
 
                 // 2. 1 tile = 24 inches. Always drive in reverse (-24 in)
-                driveStraight(0.3, -24.0);
+                driveStraight(0.5, -18.0);
                 sleep(250);
 
                 // 3. Strafe (allianceAware = true automatically flips direction)
-                strafe(0.3, -40.0, true);
+                strafe(0.5, -40.0, true);
             }
         }
     }
 
-    @Autonomous(name = "Auto - RED Far From Parking", group = "Autonomous")
+    @Autonomous(name = "RED Near Parking w Shooting", group = "Autonomous")
+    public static class RedNearShooting extends AllianceAwareAuto {
+        public RedNearShooting() { super(true); }
+
+        @Override
+        public void runOpMode() {
+            initHardware();
+            waitForStart();
+
+            if (opModeIsActive()) {
+                // 1. Launch pollens & start intake BEFORE any movements
+                sleep(15000);
+                launchPollens();
+                sleep(250);
+
+                // 2. 1 tile = 24 inches. Always drive in reverse (-24 in)
+                driveStraight(0.5, -18.0);
+                sleep(250);
+
+                // 3. Strafe (allianceAware = true automatically flips direction)
+                strafe(0.5, -40.0, true);
+            }
+        }
+    }
+
+    @Autonomous(name = "RED Far From Parking", group = "Autonomous")
     public static class RedFar extends AllianceAwareAuto {
         public RedFar() { super(true); }
 
@@ -242,23 +267,23 @@ public abstract class AllianceAwareAuto extends LinearOpMode {
                 sleep(250);
 
                 // 2. 1 tile reverse
-                driveStraight(0.3, -24.0);
+                driveStraight(0.3, -12.0);
                 sleep(250);
 
                 // 3. Cross 2 tiles across the field (48 inches)
-                strafe(0.4, 35.0, true);
+                strafe(0.7, 35.0, true);
                 sleep(250);
 
                 // 4. Park in reverse (2.5 tiles = 60 inches)
-                driveStraight(0.3, -50.0);
+                driveStraight(0.5, -60.0);
 
-                strafe(0.4, 10, true);
+//                strafe(0.4, 10, true);
 
             }
         }
     }
 
-    @Autonomous(name = "Auto - BLUE Near Parking", group = "Autonomous")
+    @Autonomous(name = "BLUE Near Parking", group = "Autonomous")
     public static class BlueNear extends AllianceAwareAuto {
         public BlueNear() { super(false); }
 
@@ -273,16 +298,43 @@ public abstract class AllianceAwareAuto extends LinearOpMode {
                 sleep(250);
 
                 // 2. 1 tile reverse (-24 inches)
-                driveStraight(0.3, -24.0);
+                driveStraight(0.5, -18.0);
                 sleep(250);
 
                 // 3. Strafe (allianceAware = true automatically flips Red's right to Blue's left)
-                strafe(0.3, 40.0, true);
+                strafe(0.5, 40.0, true);
             }
         }
     }
 
-    @Autonomous(name = "Auto - BLUE Far From Parking", group = "Autonomous")
+
+    @Autonomous(name = "BLUE Near Parking w Shooting", group = "Autonomous")
+    public static class BlueNearShooting extends AllianceAwareAuto {
+        public BlueNearShooting() { super(false); }
+
+        @Override
+        public void runOpMode() {
+            initHardware();
+            waitForStart();
+
+            if (opModeIsActive()) {
+                // 1. Launch pollens & start intake BEFORE any movements
+                sleep(15000);
+
+                launchPollens();
+                sleep(250);
+
+                // 2. 1 tile reverse (-24 inches)
+                driveStraight(0.5, -18.0);
+                sleep(250);
+
+                // 3. Strafe (allianceAware = true automatically flips Red's right to Blue's left)
+                strafe(0.5, 40.0, true);
+            }
+        }
+    }
+
+    @Autonomous(name = "BLUE Far From Parking", group = "Autonomous")
     public static class BlueFar extends AllianceAwareAuto {
         public BlueFar() { super(false); }
 
@@ -297,17 +349,17 @@ public abstract class AllianceAwareAuto extends LinearOpMode {
                 sleep(250);
 
                 // 2. 1 tile reverse
-                driveStraight(0.3, -24.0);
+                driveStraight(0.3, -12.0);
                 sleep(250);
 
                 // 3. Cross 2 tiles across field (auto-flipped for Blue)
-                strafe(0.4, -35.0, true);
+                strafe(0.7, -35.0, true);
                 sleep(250);
 
                 // 4. Park in reverse (2.5 tiles = 60 inches)
-                driveStraight(0.3, -50.0);
+                driveStraight(0.5, -60.0);
 
-                strafe(0.4, -10, true);
+//                strafe(0.4, -10, true);
             }
         }
     }
