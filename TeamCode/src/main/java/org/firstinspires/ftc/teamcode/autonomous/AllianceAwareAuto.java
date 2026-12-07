@@ -238,7 +238,7 @@ public abstract class AllianceAwareAuto extends LinearOpMode {
 
             if (opModeIsActive()) {
                 // 1. Launch pollens & start intake BEFORE any movements
-                sleep(15000);
+                sleep(10000);
                 launchPollens();
                 sleep(250);
 
@@ -271,7 +271,7 @@ public abstract class AllianceAwareAuto extends LinearOpMode {
                 sleep(250);
 
                 // 3. Cross 2 tiles across the field (48 inches)
-                strafe(0.7, 35.0, true);
+                strafe(0.7, 41.0, true);
                 sleep(250);
 
                 // 4. Park in reverse (2.5 tiles = 60 inches)
@@ -319,7 +319,7 @@ public abstract class AllianceAwareAuto extends LinearOpMode {
 
             if (opModeIsActive()) {
                 // 1. Launch pollens & start intake BEFORE any movements
-                sleep(15000);
+                sleep(10000);
 
                 launchPollens();
                 sleep(250);
@@ -353,7 +353,7 @@ public abstract class AllianceAwareAuto extends LinearOpMode {
                 sleep(250);
 
                 // 3. Cross 2 tiles across field (auto-flipped for Blue)
-                strafe(0.7, -35.0, true);
+                strafe(0.7, -41.0, true);
                 sleep(250);
 
                 // 4. Park in reverse (2.5 tiles = 60 inches)
